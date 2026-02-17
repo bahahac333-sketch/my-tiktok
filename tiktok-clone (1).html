@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Clone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Righteous&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --tiktok-black: #010101;
+            --tiktok-white: #FFFFFF;
+            --tiktok-red: #FE2C55;
+            --tiktok-blue: #25F4EE;
+            --dark-bg: #121212;
+            --card-bg: #1F1F1F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--tiktok-black);
+            color: var(--tiktok-white);
+            overflow-x: hidden;
+        }
+
+        /* Login Screen */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #FE2C55 0%, #25F4EE 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.03) 10px,
+                rgba(255,255,255,0.03) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .login-box {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            width: 400px;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-text {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--tiktok-red), var(--tiktok-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 3px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #999;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--tiktok-red);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, var(--tiktok-red), #ff1744);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(254, 44, 85, 0.4);
+        }
+
+        .error-msg {
+            color: var(--tiktok-red);
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            display: none;
+        }
+
+        /* Main App */
+        .app-container {
+            display: none;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 60px;
+            background: var(--tiktok-black);
+            border-bottom: 1px solid #2f2f2f;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 100;
+        }
+
+        .header-logo {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 32px;
+            background: linear-gradient(45deg, var(--tiktok-red), var(--tiktok-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--tiktok-red), var(--tiktok-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .logout-btn {
+            padding: 8px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .main-content {
+            margin-top: 60px;
+            padding: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #2f2f2f;
+        }
+
+        .tab {
+            padding: 15px 0;
+            cursor: pointer;
+            position: relative;
+            font-weight: 600;
+            transition: color 0.3s;
+            color: #999;
+        }
+
+        .tab.active {
+            color: white;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--tiktok-red);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Video Card */
+        .video-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .video-header {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            gap: 12px;
+        }
+
+        .video-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--tiktok-red), var(--tiktok-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .video-user-info {
+            flex: 1;
+        }
+
+        .video-username {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .video-time {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-placeholder::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(254, 44, 85, 0.1) 50%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%); }
+            100% { transform: translateX(100%) translateY(100%); }
+        }
+
+        .video-description {
+            padding: 15px;
+            line-height: 1.6;
+        }
+
+        .video-actions {
+            display: flex;
+            padding: 15px;
+            gap: 30px;
+            border-top: 1px solid #2f2f2f;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .action-btn:hover {
+            color: var(--tiktok-red);
+            transform: scale(1.1);
+        }
+
+        .action-btn.liked {
+            color: var(--tiktok-red);
+        }
+
+        /* Admin Panel */
+        .admin-badge {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            color: black;
+        }
+
+        .admin-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .admin-btn {
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .admin-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .admin-btn.danger {
+            background: rgba(254, 44, 85, 0.2);
+            border-color: var(--tiktok-red);
+        }
+
+        .admin-btn.danger:hover {
+            background: rgba(254, 44, 85, 0.4);
+        }
+
+        /* Profile Section */
+        .profile-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(254, 44, 85, 0.1), rgba(37, 244, 238, 0.1));
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--tiktok-red), var(--tiktok-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            border: 4px solid var(--tiktok-black);
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--tiktok-red);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        /* Friends List */
+        .friends-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .friend-card {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .friend-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .friend-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--tiktok-blue), var(--tiktok-red));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .follow-btn {
+            padding: 8px 20px;
+            background: var(--tiktok-red);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .follow-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(254, 44, 85, 0.4);
+        }
+
+        .follow-btn.following {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .modal-close:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-container" id="loginScreen">
+        <div class="login-box">
+            <div class="logo-text">TIKTOK</div>
+            <div class="login-subtitle">Войдите, чтобы продолжить</div>
+            
+            <div class="input-group">
+                <label>Логин</label>
+                <input type="text" id="loginUsername" placeholder="Введите логин">
+            </div>
+            
+            <div class="input-group">
+                <label>Пароль</label>
+                <input type="password" id="loginPassword" placeholder="Введите пароль">
+            </div>
+            
+            <button class="login-btn" onclick="login()">Войти</button>
+            <div class="error-msg" id="errorMsg">Неверный логин или пароль</div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app-container" id="appContainer">
+        <header class="header">
+            <div class="header-logo">TIKTOK</div>
+            <div class="header-user">
+                <div class="user-avatar" id="headerAvatar">M</div>
+                <span id="headerUsername">MaksimGoat</span>
+                <button class="logout-btn" onclick="logout()">Выйти</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="tabs">
+                <div class="tab active" onclick="switchTab('feed')">Лента</div>
+                <div class="tab" onclick="switchTab('profile')">Профиль</div>
+                <div class="tab" onclick="switchTab('friends')">Друзья</div>
+            </div>
+
+            <!-- Feed Tab -->
+            <div class="tab-content active" id="feedContent">
+                <div id="videoFeed"></div>
+            </div>
+
+            <!-- Profile Tab -->
+            <div class="tab-content" id="profileContent">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profileAvatar">M</div>
+                    <h2 id="profileUsername">MaksimGoat</h2>
+                    <div id="adminBadgeContainer"></div>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <div class="stat-number" id="followersCount">0</div>
+                            <div class="stat-label">Подписчиков</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number" id="followingCount">0</div>
+                            <div class="stat-label">Подписок</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number" id="likesCount">0</div>
+                            <div class="stat-label">Лайков</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Friends Tab -->
+            <div class="tab-content" id="friendsContent">
+                <div class="friends-list" id="friendsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Modal -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeAdminModal()">&times;</span>
+            <h2 class="modal-title">Управление пользователем</h2>
+            <div id="adminModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+    <script>
+        // Firebase Configuration
+        // ВАЖНО: Замените эти данные на ваши собственные из Firebase Console
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "your-app.firebaseapp.com",
+            databaseURL: "https://your-app-default-rtdb.firebaseio.com",
+            projectId: "your-project-id",
+            storageBucket: "your-app.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "your-app-id"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Current user data
+        let currentUser = null;
+
+        // Admin credentials
+        const ADMIN_USERNAME = 'MaksimGoat';
+        const ADMIN_PASSWORD = 'kaka1488';
+
+        // Login function
+        function login() {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            // Check credentials
+            if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+                currentUser = {
+                    username: username,
+                    isAdmin: true,
+                    avatar: username.charAt(0).toUpperCase()
+                };
+                
+                // Save to localStorage
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                // Initialize user in database
+                initializeUser();
+                
+                // Show app
+                showApp();
+            } else {
+                // Check in database for other users
+                database.ref('users/' + username).once('value', (snapshot) => {
+                    const userData = snapshot.val();
+                    if (userData && userData.password === password) {
+                        currentUser = {
+                            username: username,
+                            isAdmin: false,
+                            avatar: username.charAt(0).toUpperCase(),
+                            blocked: userData.blocked || false
+                        };
+
+                        if (currentUser.blocked) {
+                            showError('Аккаунт заблокирован');
+                            return;
+                        }
+
+                        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                        showApp();
+                    } else {
+                        showError('Неверный логин или пароль');
+                    }
+                });
+            }
+        }
+
+        function showError(message) {
+            const errorMsg = document.getElementById('errorMsg');
+            errorMsg.textContent = message;
+            errorMsg.style.display = 'block';
+            setTimeout(() => {
+                errorMsg.style.display = 'none';
+            }, 3000);
+        }
+
+        function initializeUser() {
+            if (currentUser.isAdmin) {
+                database.ref('users/' + currentUser.username).set({
+                    username: currentUser.username,
+                    isAdmin: true,
+                    followers: 0,
+                    following: 0,
+                    likes: 0,
+                    joinedAt: Date.now()
+                });
+            }
+        }
+
+        function showApp() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('appContainer').style.display = 'block';
+            
+            // Update header
+            document.getElementById('headerUsername').textContent = currentUser.username;
+            document.getElementById('headerAvatar').textContent = currentUser.avatar;
+            
+            // Update profile
+            document.getElementById('profileUsername').textContent = currentUser.username;
+            document.getElementById('profileAvatar').textContent = currentUser.avatar;
+            
+            // Show admin badge
+            if (currentUser.isAdmin) {
+                document.getElementById('adminBadgeContainer').innerHTML = '<div class="admin-badge">ADMIN</div>';
+            }
+            
+            // Load data
+            loadVideoFeed();
+            loadProfileStats();
+            loadFriends();
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            currentUser = null;
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('appContainer').style.display = 'none';
+        }
+
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update content
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(tabName + 'Content').classList.add('active');
+
+            // Reload data for specific tabs
+            if (tabName === 'friends') {
+                loadFriends();
+            }
+        }
+
+        function loadVideoFeed() {
+            const feedContainer = document.getElementById('videoFeed');
+            
+            database.ref('videos').orderByChild('timestamp').limitToLast(20).once('value', (snapshot) => {
+                feedContainer.innerHTML = '';
+                
+                const videos = [];
+                snapshot.forEach((childSnapshot) => {
+                    videos.push({
+                        id: childSnapshot.key,
+                        ...childSnapshot.val()
+                    });
+                });
+                
+                videos.reverse().forEach(video => {
+                    const videoCard = createVideoCard(video);
+                    feedContainer.appendChild(videoCard);
+                });
+
+                if (videos.length === 0) {
+                    feedContainer.innerHTML = '<p style="text-align: center; color: #999; padding: 40px;">Пока нет видео. Будьте первым!</p>';
+                }
+            });
+        }
+
+        function createVideoCard(video) {
+            const card = document.createElement('div');
+            card.className = 'video-card';
+            
+            const adminControls = currentUser.isAdmin ? `
+                <div class="admin-controls" style="margin-top: 10px;">
+                    <button class="admin-btn danger" onclick="deleteVideo('${video.id}')">Удалить</button>
+                    <button class="admin-btn" onclick="editVideo('${video.id}')">Изменить</button>
+                </div>
+            ` : '';
+            
+            card.innerHTML = `
+                <div class="video-header">
+                    <div class="video-avatar">${video.username ? video.username.charAt(0).toUpperCase() : 'U'}</div>
+                    <div class="video-user-info">
+                        <div class="video-username">${video.username || 'User'}</div>
+                        <div class="video-time">${formatTime(video.timestamp)}</div>
+                    </div>
+                </div>
+                <div class="video-placeholder">🎬</div>
+                <div class="video-description">${video.description || 'Описание видео'}</div>
+                <div class="video-actions">
+                    <button class="action-btn" onclick="likeVideo('${video.id}')">
+                        <span style="font-size: 20px;">❤️</span>
+                        <span>${video.likes || 0}</span>
+                    </button>
+                    <button class="action-btn">
+                        <span style="font-size: 20px;">💬</span>
+                        <span>${video.comments || 0}</span>
+                    </button>
+                    <button class="action-btn">
+                        <span style="font-size: 20px;">🔄</span>
+                        <span>${video.shares || 0}</span>
+                    </button>
+                </div>
+                ${adminControls}
+            `;
+            
+            return card;
+        }
+
+        function formatTime(timestamp) {
+            const now = Date.now();
+            const diff = now - timestamp;
+            
+            const minutes = Math.floor(diff / 60000);
+            const hours = Math.floor(diff / 3600000);
+            const days = Math.floor(diff / 86400000);
+            
+            if (minutes < 60) return minutes + ' мин назад';
+            if (hours < 24) return hours + ' ч назад';
+            return days + ' д назад';
+        }
+
+        function likeVideo(videoId) {
+            database.ref('videos/' + videoId + '/likes').transaction((currentLikes) => {
+                return (currentLikes || 0) + 1;
+            }).then(() => {
+                loadVideoFeed();
+            });
+        }
+
+        function deleteVideo(videoId) {
+            if (confirm('Удалить это видео?')) {
+                database.ref('videos/' + videoId).remove().then(() => {
+                    loadVideoFeed();
+                });
+            }
+        }
+
+        function editVideo(videoId) {
+            const newDescription = prompt('Введите новое описание:');
+            if (newDescription) {
+                database.ref('videos/' + videoId + '/description').set(newDescription).then(() => {
+                    loadVideoFeed();
+                });
+            }
+        }
+
+        function loadProfileStats() {
+            database.ref('users/' + currentUser.username).once('value', (snapshot) => {
+                const userData = snapshot.val() || {};
+                document.getElementById('followersCount').textContent = userData.followers || 0;
+                document.getElementById('followingCount').textContent = userData.following || 0;
+                document.getElementById('likesCount').textContent = userData.likes || 0;
+            });
+        }
+
+        function loadFriends() {
+            const friendsList = document.getElementById('friendsList');
+            
+            database.ref('users').once('value', (snapshot) => {
+                friendsList.innerHTML = '';
+                
+                snapshot.forEach((childSnapshot) => {
+                    const user = childSnapshot.val();
+                    if (user.username !== currentUser.username) {
+                        const friendCard = createFriendCard(user);
+                        friendsList.appendChild(friendCard);
+                    }
+                });
+            });
+        }
+
+        function createFriendCard(user) {
+            const card = document.createElement('div');
+            card.className = 'friend-card';
+            
+            const adminBadge = user.isAdmin ? '<span class="admin-badge" style="margin-left: 10px;">ADMIN</span>' : '';
+            const blockedBadge = user.blocked ? '<span style="color: #FF5722; font-size: 12px; margin-left: 10px;">ЗАБЛОКИРОВАН</span>' : '';
+            
+            const adminControls = currentUser.isAdmin ? `
+                <div class="admin-controls">
+                    <button class="admin-btn" onclick="openAdminModal('${user.username}')">Управление</button>
+                </div>
+            ` : '';
+            
+            card.innerHTML = `
+                <div class="friend-info">
+                    <div class="friend-avatar">${user.username.charAt(0).toUpperCase()}</div>
+                    <div>
+                        <div class="video-username">
+                            ${user.username}
+                            ${adminBadge}
+                            ${blockedBadge}
+                        </div>
+                        <div class="video-time">${user.followers || 0} подписчиков</div>
+                    </div>
+                </div>
+                <div>
+                    ${!user.blocked ? '<button class="follow-btn">Подписаться</button>' : ''}
+                    ${adminControls}
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function openAdminModal(username) {
+            const modal = document.getElementById('adminModal');
+            const content = document.getElementById('adminModalContent');
+            
+            database.ref('users/' + username).once('value', (snapshot) => {
+                const user = snapshot.val();
+                
+                content.innerHTML = `
+                    <p><strong>Пользователь:</strong> ${username}</p>
+                    <p><strong>Статус:</strong> ${user.blocked ? 'Заблокирован' : 'Активен'}</p>
+                    <p><strong>Подписчиков:</strong> ${user.followers || 0}</p>
+                    <div style="margin-top: 20px;">
+                        <button class="login-btn" style="margin-bottom: 10px;" onclick="toggleBlock('${username}', ${!user.blocked})">
+                            ${user.blocked ? 'Разблокировать' : 'Заблокировать'}
+                        </button>
+                        <button class="login-btn" style="background: linear-gradient(45deg, #FF5722, #E64A19);" onclick="deleteUser('${username}')">
+                            Удалить аккаунт
+                        </button>
+                    </div>
+                `;
+            });
+            
+            modal.classList.add('active');
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.remove('active');
+        }
+
+        function toggleBlock(username, block) {
+            database.ref('users/' + username + '/blocked').set(block).then(() => {
+                closeAdminModal();
+                loadFriends();
+            });
+        }
+
+        function deleteUser(username) {
+            if (confirm('Удалить аккаунт ' + username + '?')) {
+                database.ref('users/' + username).remove().then(() => {
+                    closeAdminModal();
+                    loadFriends();
+                });
+            }
+        }
+
+        // Check if user is already logged in
+        window.onload = function() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showApp();
+            }
+
+            // Create sample data (only once)
+            createSampleData();
+        };
+
+        function createSampleData() {
+            // Create sample videos
+            const sampleVideos = [
+                { username: 'MaksimGoat', description: '🔥 Крутое видео! #viral #tiktok', timestamp: Date.now() - 3600000, likes: 1234, comments: 56, shares: 78 },
+                { username: 'User1', description: 'Моя первая публикация! 🎉', timestamp: Date.now() - 7200000, likes: 567, comments: 23, shares: 12 },
+                { username: 'User2', description: 'Танцую весь день 💃', timestamp: Date.now() - 10800000, likes: 890, comments: 45, shares: 34 }
+            ];
+
+            sampleVideos.forEach(video => {
+                database.ref('videos').push(video);
+            });
+
+            // Create sample users
+            const sampleUsers = [
+                { username: 'User1', password: 'pass123', followers: 120, following: 89, likes: 567 },
+                { username: 'User2', password: 'pass456', followers: 340, following: 156, likes: 890 },
+                { username: 'TestUser', password: 'test', followers: 45, following: 67, likes: 234, blocked: false }
+            ];
+
+            sampleUsers.forEach(user => {
+                database.ref('users/' + user.username).set(user);
+            });
+        }
+
+        // Enter key support for login
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('loginPassword').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    login();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
